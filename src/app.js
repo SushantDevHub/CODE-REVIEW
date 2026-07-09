@@ -1,4 +1,5 @@
  const express = require("express");
+ const airoutes = require("./routes/ai.routes");
 require("dotenv").config(); // ✅ IMPORTANT (missing in your code)
  
 const { GoogleGenAI } = require("@google/genai");
@@ -16,7 +17,7 @@ const ai = new GoogleGenAI({
 app.get("/", (req, res) => {
   res.send("Server is running");
 });
-
+app.use('/ai', airoutes);
 // Gemini API route
 app.post("/generate", async (req, res) => {
   try {
